@@ -20,6 +20,7 @@ if ((VR_EMU_LCD_USING_EMSDK OR CMAKE_SYSTEM_NAME STREQUAL "Emscripten") AND VR_E
     "SHELL:-sEXPORT_NAME='vrEmuLcdModule'"
     "SHELL:-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']"
     "SHELL:--no-entry"
+    "SHELL:-sSINGLE_FILE=1"
   )
   set_target_properties(vrEmuLcdWasm PROPERTIES
     OUTPUT_NAME "vrEmuLcdWasm"
