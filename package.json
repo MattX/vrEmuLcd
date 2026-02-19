@@ -1,0 +1,31 @@
+{
+  "name": "vremulcd",
+  "version": "1.0.0",
+  "description": "HD44780/12864 LCD emulator with WebAssembly core and JavaScript rendering helpers",
+  "license": "MIT",
+  "main": "index.js",
+  "browser": "browser.js",
+  "exports": {
+    ".": {
+      "require": "./index.js",
+      "default": "./browser.js"
+    },
+    "./src/vrEmuLcd.js": "./src/vrEmuLcd.js",
+    "./bin/vrEmuLcdWasm.js": "./bin/vrEmuLcdWasm.js",
+    "./bin/vrEmuLcdWasm.wasm": "./bin/vrEmuLcdWasm.wasm"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.js",
+    "browser.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "lcd",
+    "hd44780",
+    "emulator",
+    "wasm"
+  ]
+}
