@@ -10,7 +10,7 @@
  * vrEmuLcdWasm.js must be loaded AFTER this file
  */
 
-vrEmuLcd = {
+const vrEmuLcd = globalThis.vrEmuLcd = {
 
   // call this function to return a new LCD object
   // it will only be available once the wasm module is loaded
@@ -71,6 +71,26 @@ const LCD_CMD_SET_CGRAM_ADDR = 0b01000000;
 // ddram
 const LCD_CMD_SET_DRAM_ADDR = 0b10000000;
 
+vrEmuLcd.Commands = {
+  LCD_CMD_CLEAR,
+  LCD_CMD_HOME,
+  LCD_CMD_ENTRY_MODE,
+  LCD_CMD_ENTRY_MODE_INCREMENT,
+  LCD_CMD_ENTRY_MODE_DECREMENT,
+  LCD_CMD_ENTRY_MODE_SHIFT,
+  LCD_CMD_DISPLAY,
+  LCD_CMD_DISPLAY_ON,
+  LCD_CMD_DISPLAY_CURSOR,
+  LCD_CMD_DISPLAY_CURSOR_BLINK,
+  LCD_CMD_SHIFT,
+  LCD_CMD_SHIFT_CURSOR,
+  LCD_CMD_SHIFT_DISPLAY,
+  LCD_CMD_SHIFT_LEFT,
+  LCD_CMD_SHIFT_RIGHT,
+  LCD_CMD_SET_CGRAM_ADDR,
+  LCD_CMD_SET_DRAM_ADDR
+};
+
 // STANDARD COLOR SCHEMES
 // ----------------------------------------------
 vrEmuLcd.Schemes = {
@@ -101,7 +121,7 @@ vrEmuLcd.Schemes = {
   }
 }
 
-vrEmuLcdModule = {
+const vrEmuLcdModule = globalThis.vrEmuLcdModule = {
   onRuntimeInitialized: function ()
   {
     var _newLcd = vrEmuLcdModule.cwrap('vrEmuLcdNew', 'number', ['number','number','number']);

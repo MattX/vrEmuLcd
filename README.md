@@ -76,6 +76,28 @@ for (int y = 0; y < vrEmuLcdNumPixelsY(lcd); ++y) {
 
 ### Web
 
+### npm package
+
+Install:
+
+```bash
+npm install vremulcd
+```
+
+Then load the package and wait for the wasm runtime:
+
+```js
+const vrEmuLcd = require('vremulcd');
+
+vrEmuLcd.setLoadedCallback(() => {
+  const lcd = vrEmuLcd.newLCD(16, 2, vrEmuLcd.CharacterRom.European);
+  lcd.sendCommand(vrEmuLcd.Commands.LCD_CMD_DISPLAY | vrEmuLcd.Commands.LCD_CMD_DISPLAY_ON);
+  lcd.writeString('Hello, npm!');
+});
+```
+
+If you are serving files directly in a browser without a bundler, continue using the two script tags shown below.
+
 #### HTML (local)
 ```html
 <script src="src/vrEmuLcd.js"></script>
@@ -102,7 +124,7 @@ for (int y = 0; y < vrEmuLcdNumPixelsY(lcd); ++y) {
       var lcd = vrEmuLcd.newLCD(16, 2, vrEmuLcd.CharacterRom.Eurpoean);
 
       // set up the display
-      lcd.sendCommand(LCD_CMD_DISPLAY | LCD_CMD_DISPLAY_ON);
+      lcd.sendCommand(vrEmuLcd.Commands.LCD_CMD_DISPLAY | vrEmuLcd.Commands.LCD_CMD_DISPLAY_ON);
 
       lcd.writeString("Hello, World!");
 
