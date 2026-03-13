@@ -1,5 +1,3 @@
-use std::time::{SystemTime, UNIX_EPOCH};
-
 use crate::font::{FONT_A00, FONT_A02, FONT_GFX};
 
 // ── private constants ────────────────────────────────────────────────────────
@@ -176,7 +174,7 @@ impl VrEmuLcd {
             pixels_height,
         };
 
-        lcd.update_pixels();
+        lcd.update_pixels(0);
         lcd
     }
 
@@ -433,7 +431,7 @@ impl VrEmuLcd {
     }
 
     /// Regenerate the pixel buffer from current RAM contents.
-    pub fn update_pixels(&mut self) {
+    pub fn update_pixels(&mut self, now_ms: u128) {
         self.normalise_scroll();
 
         // ── graphics-pixel mode ───────────────────────────────────────────────
@@ -456,7 +454,7 @@ impl VrEmuLcd {
         // ── cursor blink ──────────────────────────────────────────────────────
         let mut cursor_on = self.display_flags & CURSOR_MASK;
         if self.display_flags & LCD_CMD_DISPLAY_CURSOR_BLINK != 0
-            && !cursor_blink_on()
+            && !cursor_blink_on(now_ms)
         {
             cursor_on &= !LCD_CMD_DISPLAY_CURSOR_BLINK;
         }
@@ -548,10 +546,6 @@ impl VrEmuLcd {
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-fn cursor_blink_on() -> bool {
-    let ms = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis())
-        .unwrap_or(0);
-    (ms % CURSOR_BLINK_CYCLE_MS) < CURSOR_BLINK_PERIOD_MS
+fn cursor_blink_on(now_ms: u128) -> bool {
+    (now_ms % CURSOR_BLINK_CYCLE_MS) < CURSOR_BLINK_PERIOD_MS
 }
